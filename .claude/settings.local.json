@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(pnpm install *)",
+      "PowerShell(pnpm dev *)",
+      "PowerShell(Stop-Process *)"
+    ]
+  }
+}
