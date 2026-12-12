@@ -3,56 +3,62 @@ import Card from "./Card.astro";
 
 const projects = [
   {
-    title: "Configurador de Infraestructura",
-    image: "/configurador-infraestructura.png",
-    imageAlt: "Configurador de Infraestructura image",
-    description: "Aplicación web completa que permite a clientes contratar servicios de infraestructura de forma autónoma. El cliente selecciona los servicios que necesita, rellena sus datos y paga online. Tras el pago, el contrato se genera automáticamente en PDF y se envía por email junto al recibo.",
-    techs: ["Next.js", "TypeScript", "Supabase", "Stripe", "Resend", "pdf-lib"],
-    githubUrl: "https://github.com/Martin08ABM/Configurador.web-infraestructura",
-    liveUrl: "https://configurador.martin-bravo.dev/",
+    title: "Umbral Browser",
+    githubUrl: "https://github.com/Umbral-Browser/umbral-browser",
+    liveUrl: "https://umbral-browser-landingpage.vercel.app/",
+    image: "/umbral-browser.webp",
+    imageAlt: "Página de inicio del navegador Umbral",
+    description: "Un navegador independiente basado en Zen y Firefox, con una interfaz personalizable y atención a la privacidad.",
+    techs: ["Firefox", "Zen Browser", "Privacidad"],
+    status: "En desarrollo",
   },
   {
-    title: "Landing Infraestructura",
-    image: "/landing-infraestructura.png",
-    imageAlt: "Landing Infraestructura image",
-    description: "Landing page de servicios de infraestructura freelance orientada a pymes. Diseñada para explicar la propuesta de valor del self-hosting frente a soluciones SaaS como Google Workspace o Dropbox, con secciones de servicios, precios y contacto.",
-    techs: ["Astro.js", "TypeScript", "CSS"],
-    githubUrl: "https://github.com/Martin08ABM/martin-infraestructura-landing",
-    liveUrl: "https://infraestructura.martin-bravo.dev/",
+    title: "TermStudio",
+    description: "Un prototipo de terminal de escritorio desarrollado en Rust. Implementado y probado en Linux, con soporte para Windows todavía por validar.",
+    techs: ["Rust", "Linux", "Terminal"],
+    status: "En desarrollo",
   },
   {
-    title: "Ghostchat Messenger",
-    image: "/ghostchat.png",
-    imageAlt: "Ghostchat Messenger image",
-    description: "Aplicación de mensajería cifrada de extremo a extremo construida con Python, FastAPI y WebSockets. Implementa ECDH + AES-256-GCM para cifrado cliente a cliente, identidades anónimas y arquitectura de relay server sin almacenamiento de mensajes.",
-    techs: ["Python", "Javascript", "CSS", "HTML"],
-    githubUrl: "https://github.com/Martin08ABM/ghostchat-messenger",
-    liveUrl: "https://ghostchat-messenger.xyz/",
+    title: "Multidroid",
+    description: "Un proyecto experimental basado en Waydroid que explora la gestión de múltiples instancias de Android en Linux.",
+    techs: ["Python", "Android", "Linux", "Waydroid"],
+    status: "Experimental",
+    githubUrl: "https://github.com/Martin08ABM/multidroid",
   },
   {
-    title: "Optimiseo",
-    image: "/optimiseo.png",
-    imageAlt: "Optimiseo image",
-    description: "SaaS de análisis y optimización SEO construido con Next.js, TypeScript y Supabase, con IA integrada mediante la API de Claude. Desplegado en producción en optimiseo.pro.",
-    techs: ["Next.js", "TypeScript", "TailwindCSS"],
+    title: "Gestión de paquetería SIE",
+    description: "Una aplicación interna para registrar y consultar la recepción de paquetes en SIE.",
+    techs: ["Next.js", "TypeScript"],
+    githubUrl: "https://github.com/Martin08ABM/gestion-paqueteria-sie",
+  },
+  {
+    title: "OptimiSEO",
+    image: "/optimiseo.webp",
+    imageAlt: "Captura de la herramienta de análisis SEO OptimiSEO",
+    description: "Una herramienta de análisis y optimización SEO con inteligencia artificial, creada con Next.js y Supabase.",
+    techs: ["Next.js", "TypeScript", "Supabase"],
     githubUrl: "https://github.com/Martin08ABM/Optimiseo",
     liveUrl: "https://www.optimiseo.pro/",
   },
-  {
-    title: "martin-bravo.dev",
-    image: "/martin.dev.png",
-    imageAlt: "martin-bravo.dev image",
-    description: "Mi espacio en internet. Diseñado y desplegado desde cero para mostrar lo que construyo.",
-    techs: ["Astro.js", "CSS"],
-    githubUrl: "https://github.com/Martin08ABM/Portafolio-personal",
-    liveUrl: "https://martin-bravo.dev/",
-  },
+];
+const columns = [
+  { title: "En desarrollo", description: "Ideas en construcción", projects: projects.filter((project) => "status" in project && project.status === "En desarrollo") },
+  { title: "Experimental", description: "Explorando posibilidades", projects: projects.filter((project) => "status" in project && project.status === "Experimental") },
+  { title: "Más proyectos", description: "Aplicaciones que he creado", projects: projects.filter((project) => !("status" in project)) },
 ];
 ---
 
-<div class="mx-auto max-w-6xl px-4 py-2" id="proyectos">
-  <h2 class="text-center mb-6">Mis Proyectos</h2>
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-    {projects.map((project) => <Card {...project} />)}
+<section class="shell section" id="proyectos">
+  <div class="section-heading"><div><p class="eyebrow">01 / LO QUE CONSTRUYO</p><h2>Proyectos seleccionados<span>.</span></h2></div><p>Ideas, herramientas y experimentos que reflejan lo que estoy aprendiendo y creando.</p></div>
+  <div class="project-board">
+    {columns.map((column) => (
+      <section class="board-column" aria-label={column.title}>
+        <div class="board-heading">
+          <div><h3>{column.title} <span>{column.projects.length}</span></h3><p>{column.description}</p></div>
+          <span class="board-dots" aria-hidden="true">···</span>
+        </div>
+        <div class="board-cards">{column.projects.map((project) => <Card {...project} />)}</div>
+      </section>
+    ))}
   </div>
-</div>
+</section>
